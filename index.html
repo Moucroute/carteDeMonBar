@@ -331,6 +331,7 @@ $('cocktails').hidden=v!=="cocktails";$('spiritueux').hidden=v!=="spiritueux";$(
 if(moi&&h!=="moi"){const t=$(h);if(t)t.scrollIntoView()}else window.scrollTo(0,0)};
 const dlg=$('qrdlg');$('fab').onclick=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};$('qrclose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 window.addEventListener('hashchange',route);route();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 }
 </script>
 </body>
