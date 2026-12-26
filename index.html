@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte du bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, an elegant home bar
+   IDEA a black-and-gold printed bar menu
+   PICTURE a slim row of the real glasses beside the title
+   COLOUR near-black ground, ivory ink, gold accent
+   TYPE Bodoni Moda + Outfit
+   LAYOUT slim header, two big gold buttons, card grids; phone keeps the same order */
+:root{color-scheme:dark;--bg:#0c0b09;--alt:#12110d;--ink:#f2ead6;--mute:#a99f88;--line:#2f2a1f;--card:#15130f;--gold:#cfab55;--acc:#d9b866;--glass:#b39555}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-highball" viewBox="0 0 40 56"><rect x="11.5" y="17" width="17" height="33.5" rx="1" fill="var(--liq)"/><rect x="11.5" y="17" width="5" height="33.5" fill="#fff" opacity=".22"/><rect x="10" y="6" width="20" height="46" rx="2" fill="none" stroke="var(--glass)" stroke-width="1.6"/><rect x="10" y="49" width="20" height="3" fill="var(--glass)" opacity=".5"/></symbol>
+    <symbol id="g-coupe" viewBox="0 0 40 56"><path d="M6.5 15 Q20 30 33.5 15 Z" fill="var(--liq)"/><path d="M6.5 15 Q11 20 15 22 L14 15Z" fill="#fff" opacity=".25"/><path d="M4 12 Q20 34 36 12" fill="none" stroke="var(--glass)" stroke-width="1.6"/><line x1="20" y1="23" x2="20" y2="48" stroke="var(--glass)" stroke-width="1.6"/><ellipse cx="20" cy="49.5" rx="9" ry="2.2" fill="var(--glass)"/></symbol>
+    <symbol id="g-tumbler" viewBox="0 0 40 56"><rect x="9.5" y="30" width="21" height="19.5" rx="1" fill="var(--liq)"/><rect x="9.5" y="30" width="6" height="19.5" fill="#fff" opacity=".22"/><rect x="8" y="20" width="24" height="31" rx="2.5" fill="none" stroke="var(--glass)" stroke-width="1.6"/><rect x="8" y="47" width="24" height="4" fill="var(--glass)" opacity=".5"/></symbol>
+    <symbol id="g-ballon" viewBox="0 0 40 56"><path d="M8.6 22 Q9.5 38 20 38 Q30.5 38 31.4 22 Z" fill="var(--liq)"/><path d="M9.5 24 Q11 33 15 36 L15 24Z" fill="#fff" opacity=".25"/><path d="M8 8 Q6 40 20 40 Q34 40 32 8" fill="none" stroke="var(--glass)" stroke-width="1.6"/><line x1="20" y1="40" x2="20" y2="49" stroke="var(--glass)" stroke-width="1.6"/><ellipse cx="20" cy="50" rx="8.5" ry="2.2" fill="var(--glass)"/></symbol>
+    <symbol id="g-flute" viewBox="0 0 40 56"><path d="M15.2 14 L24.8 14 L24 30 Q20 34 16 30 Z" fill="var(--liq)"/><path d="M14 4 L26 4 L25 30 Q20 36 15 30 Z" fill="none" stroke="var(--glass)" stroke-width="1.6"/><line x1="20" y1="34" x2="20" y2="49" stroke="var(--glass)" stroke-width="1.6"/><ellipse cx="20" cy="50" rx="8" ry="2.2" fill="var(--glass)"/></symbol>
+    <symbol id="g-tulipe" viewBox="0 0 40 56"><path d="M10.4 24 Q11 34 20 34 Q29 34 29.6 24 Z" fill="var(--liq)"/><path d="M11 25 Q12 31 15 33 L15 25Z" fill="#fff" opacity=".25"/><path d="M15 5 Q8 20 10 28 Q12 35 20 35 Q28 35 30 28 Q32 20 25 5" fill="none" stroke="var(--glass)" stroke-width="1.6"/><line x1="20" y1="35" x2="20" y2="49" stroke="var(--glass)" stroke-width="1.6"/><ellipse cx="20" cy="50" rx="8" ry="2.2" fill="var(--glass)"/></symbol>
+    <symbol id="g-shot" viewBox="0 0 40 56"><path d="M14.4 34 L25.6 34 L25 49.5 L15 49.5Z" fill="var(--liq)"/><path d="M13 24 L27 24 L26 51 L14 51Z" fill="none" stroke="var(--glass)" stroke-width="1.6"/><rect x="14" y="47" width="12" height="4" fill="var(--glass)" opacity=".5"/></symbol>
+    <symbol id="g-mug" viewBox="0 0 40 56"><path d="M29 20 Q38 20 38 30 Q38 40 29 40" fill="none" stroke="#9a5a2b" stroke-width="3"/><rect x="6" y="14" width="24" height="36" rx="3" fill="#b8733a"/><rect x="6" y="14" width="7" height="36" fill="#e0a06a" opacity=".55"/><rect x="6" y="14" width="24" height="4" rx="2" fill="var(--liq)"/></symbol>
+    <symbol id="g-lime" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#7fb432"/><circle cx="10" cy="10" r="7.2" fill="#d9ef8f"/><g stroke="#7fb432" stroke-width="1"><line x1="10" y1="3" x2="10" y2="17"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="5" y1="5" x2="15" y2="15"/><line x1="15" y1="5" x2="5" y2="15"/></g></symbol>
+  </defs>
+</svg>
+
+<style>
+.hero{background:#000;border-bottom:1px solid var(--gold);padding:14px max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
+.hero h1{font-size:clamp(28px,4vw,40px);color:var(--gold);font-weight:600;white-space:nowrap}
+.shelf{--glass:#c2a35c;height:72px;width:auto;max-width:100%;justify-self:center;display:block}
+.moi{color:var(--mute);font-size:14px;text-decoration:none;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.moi:hover{color:var(--gold)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr) auto}.shelf{grid-column:1/-1;grid-row:2;height:58px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>La carte du bar</h1>
+    <svg class="shelf" viewBox="0 0 640 230" role="img" aria-label="Cinq verres à cocktail alignés sur le comptoir">
+      <g fill="#000" opacity=".6"><ellipse cx="78" cy="226" rx="52" ry="5"/><ellipse cx="200" cy="226" rx="48" ry="5"/><ellipse cx="320" cy="226" rx="52" ry="5"/><ellipse cx="445" cy="226" rx="52" ry="5"/><ellipse cx="565" cy="226" rx="48" ry="5"/></g>
+      <use href="#g-coupe" x="18" y="60" width="120" height="168" style="--liq:#e8c3c9"/>
+      <use href="#g-highball" x="140" y="0" width="120" height="228" style="--liq:#cfe7a2"/>
+      <use href="#g-lime" x="218" y="12" width="36" height="36"/>
+      <use href="#g-ballon" x="255" y="30" width="130" height="198" style="--liq:#e9b6c8"/>
+      <use href="#g-tumbler" x="385" y="70" width="120" height="158" style="--liq:#d79a4a"/>
+      <use href="#g-coupe" x="505" y="60" width="120" height="168" style="--liq:#3a2418"/>
+      <ellipse cx="565" cy="104" rx="34" ry="3.2" fill="#d9b98e"/>
+    </svg>
+    <a class="moi" href="#moi" id="lnk-moi">Pour moi</a>
+  </div>
+</header>
+
+<style>
+.tabbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px;margin:0 auto}
+.switch a{display:flex;align-items:center;justify-content:center;min-height:60px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;padding:0 6px;text-align:center;font:700 clamp(16px,2.4vw,23px) "Bodoni Moda",Georgia,serif;transition:background .2s,color .2s}
+.switch a[aria-current=page]{background:var(--gold);color:#0c0b09}
+.back{max-width:1240px;margin:0 auto}.back a{color:var(--gold);text-decoration:none;font-weight:600;display:inline-flex;min-height:44px;align-items:center}
+[hidden]{display:none!important}
+.tab[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#0c0b09}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.legend{font-size:14px;color:var(--mute);margin:4px 0 20px}
+.legend b{color:var(--ink);font-weight:600}
+.sec h2{font-size:clamp(30px,4vw,42px);color:var(--gold);font-weight:600}
+.sec .lead{color:var(--mute);margin:10px 0 24px;max-width:62ch}
+.alt{background:var(--alt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.ck{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.ck .gl{width:64px;height:90px}
+.ck h3{font-size:26px}
+.ck .base{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--gold)}
+.ck .desc{margin:6px 0 10px;color:var(--mute)}
+.lvl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--acc)}.dots i.on{background:var(--acc)}
+.serve{font-size:14px;color:var(--ink);margin:0}.serve b{font-weight:600}
+.grid{align-items:start}
+.rec{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}
+.rec summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc);font-weight:600;font-size:15px}
+.rec summary::-webkit-details-marker{display:none}
+.rec summary::after{content:"+";font-size:20px;line-height:1}
+.rec[open] summary{background:var(--gold);color:#0c0b09;margin-bottom:12px}
+.rec[open] summary::after{content:"−"}
+.rec .vr{font-size:14px;margin:0 0 8px}.rec .vr b{font-weight:600}
+.ing{width:100%;border-collapse:collapse;font-size:15px}
+.ing td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ing td:first-child{width:5.6em;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;color:var(--acc);padding-right:10px}
+.rec .how{margin:10px 0 0;font-size:15px}
+.rec .deco{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.grp{font-size:26px;margin:30px 0 14px;color:var(--acc)}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<nav class="tabbar" aria-label="La carte">
+  <div class="switch" id="sub-carte"><a href="#cocktails" id="b-ck">Cocktails</a><a href="#spiritueux" id="b-sp">Spiritueux</a><a href="#aperitif" id="b-ap">Apéritif</a></div>
+  <div class="back" id="sub-moi" hidden><a href="#cocktails">← Retour à la carte</a></div>
+</nav>
+
+<main>
+<div class="tab" id="t-carte">
+  <section class="band sec" id="cocktails">
+    <div class="wrap">
+      <h2>Les cocktails</h2>
+      <!-- Difficulté : 1 = directement dans le verre (ou au pilon) · 2 = verre à mélange · 3 = shaker -->
+      <div class="chips" id="c-cats" role="group" aria-label="Filtrer par alcool"></div>
+      <div class="chips" id="c-lvls" role="group" aria-label="Filtrer par difficulté"></div>
+      <div class="grid" id="c-grid"></div>
+      <p class="empty" id="c-none" hidden>Aucun cocktail ne correspond à ces filtres.</p>
+    </div>
+  </section>
+  <section class="band sec" id="spiritueux">
+    <div class="wrap">
+      <h2>Les spiritueux</h2>
+      <p class="lead">Pour déguster une bouteille plutôt qu'un cocktail.</p>
+      <div class="chips" id="p-cats" role="group" aria-label="Filtrer par famille"></div>
+      <div id="p-grid"></div>
+    </div>
+  </section>
+  <section class="band sec" id="aperitif">
+    <div class="wrap">
+      <h2>Les apéritifs</h2>
+      <p class="lead">Vermouths, anisés et une option sans alcool, à servir sur glace.</p>
+      <div class="grid" id="a-grid"></div>
+    </div>
+  </section>
+  <section class="band sec alt" id="qr" style="border-top:1px solid var(--line)">
+    <div class="wrap qrbox">
+      <svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR code vers la carte du bar"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM1 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM0 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1z" fill="#0c0b09"/></svg>
+      <div><h2>Partager la carte</h2><p class="lead">Scanne ce QR code pour ouvrir la carte sur ton téléphone. Si l'application Claude est installée, appuie longuement sur le lien et choisis d'ouvrir dans le navigateur.</p></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.soft{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.soft .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#0c0b09;font:700 20px "Bodoni Moda",Georgia,serif}
+.soft h3{font-size:22px}
+.soft p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.list{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:40px}
+.list li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.list b{font-weight:600}
+.list span{display:block;font-size:14px;color:var(--mute)}
+.glasses{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.gcard{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.gcard svg{width:44px;height:62px;flex:none}
+.gcard b{display:block;font-weight:600}.gcard span{font-size:14px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.pills small{color:var(--mute);font-size:13px;margin-left:6px}
+.qrbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.qr{width:min(220px,60vw);height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:600px){.qrbox{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);background:#000;border-top:1px solid var(--gold);color:var(--mute);font-size:14px}
+</style>
+<div class="tab" id="t-moi" hidden>
+  <section class="band sec alt" id="softs">
+    <div class="wrap">
+      <h2>Les 10 softs à toujours avoir</h2>
+      <p class="lead">Avec ces dix bouteilles au placard (au frais avant la soirée), tu peux faire toute la carte. Le chiffre indique combien de cocktails en ont besoin.</p>
+      <div class="two" id="softlist"></div>
+    </div>
+  </section>
+  <section class="band sec" id="frais">
+    <div class="wrap">
+      <h2>Le frais et les achats</h2>
+      <p class="lead">Ce ne sont pas des softs, mais il en faut pour presque tous les cocktails. Seuls deux alcools sont à acheter : le prosecco et l'Angostura. Compte environ un citron vert pour deux cocktails.</p>
+      <ul class="list" id="fresh"></ul>
+    </div>
+  </section>
+  <section class="band sec alt" id="verres">
+    <div class="wrap">
+      <h2>Les verres</h2>
+      <p class="lead">Le chiffre indique combien de cocktails ou de bouteilles se servent dans chaque verre.</p>
+      <div class="glasses" id="glasslist"></div>
+    </div>
+  </section>
+  <section class="band sec" id="hors">
+    <div class="wrap">
+      <h2>Les bouteilles hors carte</h2>
+      <p class="lead" id="horslead"></p>
+      <div class="pills" id="horslist"></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>L'abus d'alcool est dangereux pour la santé. À consommer avec modération. Pense aux softs pour les conducteurs.</footer>
+
+<script>
+{
+const B={otvs:"Baron Otard VS",otvsop:"Baron Otard VSOP",otxo:"Baron Otard XO",mbianco:"Martini Bianco",mrosso:"Martini Rosso",bramble:"Bombay Bramble",sunset:"Bombay Sunset",citron:"Bombay Citron Pressé",dewars:"Dewar's 10 ans",xocafe:"Patrón XO Café",npdry:"Noilly Prat Dry",npamb:"Noilly Prat Ambré",carta:"Bacardi Carta Blanca",mezcal:"Mezcal Ilegal",silver:"Patrón Silver",gg:"Grey Goose",ggpoire:"Grey Goose La Poire",ggberry:"Grey Goose Berry Rouge",dev18:"The Deveron 18 ans",eddu:"Eddu Silver",angel:"Angel's Envy",ocho:"Bacardi Ocho",stg:"St-Germain",tailsem:"Tails Espresso Martini",tailsmo:"Tails Mojito",ggess:"Grey Goose Essences Pêche & Romarin",dev10:"The Deveron 10 ans",cointreau:"Cointreau",punch:"Punch passion",brackla:"Royal Brackla",leblon:"Cachaça Leblon",passoa:"Passoã",jager:"Jägermeister",floreale:"Martini Floreale",bene:"Bénédictine",mahon:"Gin de Mahón",clement:"Rhum Clément Cuvée Spéciale",cassis:"Crème de cassis",craig:"Craigellachie 13 ans",banks:"Banks",baileys:"Baileys",canadou:"Canadou (sirop de canne)",lambig:"Lambig",limoncello:"Limoncello",ricard:"Ricard",anisette:"Anisette Cristal"};
+const X={prosecco:"Prosecco",angostura:"Angostura bitters"};
+const nm=u=>B[u]||X[u];
+const S={soda:"Eau gazeuse",ginger:"Ginger beer",tonic:"Tonic",cranb:"Jus de cranberry",ananas:"Jus d'ananas",pamp:"Jus de pamplemousse",cola:"Cola",gale:"Ginger ale",limo:"Limonade",orange:"Jus d'orange"};
+const SX={soda:"Sert aussi à allonger le Dewar's et le Grey Goose Essences.",tonic:"Sert aussi pour le Martini Floreale, l'option sans alcool.",ginger:"Bien piquant, de préférence en petites bouteilles.",cranb:"Le jus le moins sucré possible.",ananas:"En petite brique, il se garde mieux.",pamp:"Rose de préférence.",cola:"En canettes, pour garder les bulles.",gale:"Plus doux que la ginger beer, ne pas confondre.",limo:"Une limonade nature, pas trop sucrée.",orange:"Pur jus, sans pulpe. Utile aussi pour ceux qui ne boivent pas."};
+const G={highball:["Highball","verre haut"],coupe:["Coupe","à pied, servie sans glace"],tumbler:["Tumbler","verre bas"],ballon:["Verre ballon","pour les gin tonic"],mug:["Tasse en cuivre","ou un highball"],flute:["Flûte","pour le Mimosa"]};
+const C=[
+{n:"Mojito",cat:"rhum",l:1,g:"highball",liq:"#cfe7a2",uses:["carta","canadou"],softs:["soda"],d:"Rhum blanc, citron vert, menthe fraîche et bulles.",i:[["5 cL","Bacardi Carta Blanca"],["2,5 cL","jus de citron vert (½ citron)"],["2 cL","Canadou (sirop de canne)"],["8 à 10","feuilles de menthe"],["6 cL","eau gazeuse"]],h:"Dans le verre, presse doucement la menthe avec le sirop et le citron (sans la déchiqueter). Remplis de glace pilée, verse le rhum, complète d'eau gazeuse et remue de bas en haut.",x:"Un brin de menthe."},
+{n:"Daiquiri",cat:"rhum",l:3,g:"coupe",liq:"#e8f0c4",uses:["banks","canadou"],softs:[],d:"Le grand classique cubain : rhum, citron vert, sucre. Vif et net.",i:[["5 cL","Banks"],["2,5 cL","jus de citron vert"],["1,5 cL","Canadou (sirop de canne)"]],h:"Au shaker rempli de glace, secoue 10 secondes. Filtre dans une coupe bien froide.",x:"Une fine rondelle de citron vert."},
+{n:"Caïpirinha",cat:"rhum",l:1,g:"tumbler",liq:"#d9ef8f",uses:["leblon"],softs:[],d:"Cachaça brésilienne, citron vert écrasé et sucre.",i:[["½","citron vert coupé en 4 quartiers"],["2 c. à café","sucre en poudre"],["5 cL","Cachaça Leblon"]],h:"Dans le verre, écrase les quartiers de citron avec le sucre au pilon. Remplis de glace pilée, verse la cachaça et remue.",x:"Rien : les quartiers restent dans le verre."},
+{n:"Ti'Punch",cat:"rhum",l:1,g:"tumbler",liq:"#e3b26a",uses:["clement","canadou"],softs:[],d:"Le rituel martiniquais : rhum agricole, citron vert, sirop de canne. Chacun le dose à son goût.",i:[["5 cL","Rhum Clément Cuvée Spéciale"],["1","palet de citron vert (un disque d'écorce avec un peu de pulpe)"],["1 c. à café","Canadou (sirop de canne)"]],h:"Dans un petit verre bas, presse le palet de citron au-dessus du sirop, puis verse le rhum et remue. Traditionnellement sans glace, avec un glaçon si l'invité préfère.",x:"Rien. Le plus simple : poser rhum, citrons et sirop sur la table et laisser chacun faire le sien."},
+{n:"Margarita",cat:"agave",l:3,g:"coupe",liq:"#f1eab0",uses:["silver","cointreau"],softs:[],d:"Tequila, Cointreau et citron vert, bord du verre salé.",i:[["5 cL","Patrón Silver"],["2 cL","Cointreau"],["1,5 cL","jus de citron vert"]],h:"Passe un quartier de citron sur la moitié du bord de la coupe et trempe-le dans le sel. Secoue le tout au shaker avec de la glace, puis filtre dans la coupe.",x:"Demi-bord de sel, quartier de citron vert."},
+{n:"El Diablo",cat:"agave",l:1,g:"highball",liq:"#8e3a5a",uses:["silver","cassis"],softs:["ginger"],d:"Tequila, gingembre piquant et un trait de cassis.",i:[["4,5 cL","Patrón Silver"],["1,5 cL","jus de citron vert"],["10 cL","ginger beer"],["1,5 cL","crème de cassis"]],h:"Remplis le verre de glace, verse la tequila et le citron, complète de ginger beer. Verse le cassis en dernier : il descend dans le verre.",x:"Un quartier de citron vert."},
+{n:"Paloma mezcal",cat:"agave",l:1,g:"highball",liq:"#f2b8a8",uses:["mezcal"],softs:["pamp","soda"],d:"Mezcal fumé, pamplemousse et bulles.",i:[["5 cL","Mezcal Ilegal"],["1,5 cL","jus de citron vert"],["8 cL","jus de pamplemousse"],["4 cL","eau gazeuse"],["1 pincée","de sel"]],h:"Remplis le verre de glace. Verse le mezcal, le citron, la pincée de sel et le pamplemousse, complète d'eau gazeuse et remue.",x:"Un quartier de pamplemousse ou de citron vert."},
+{n:"Moscow Mule",cat:"vodka",l:1,g:"mug",liq:"#efe2b8",uses:["gg"],softs:["ginger"],d:"Vodka, ginger beer et citron vert, servi très frais.",i:[["4,5 cL","Grey Goose"],["1,5 cL","jus de citron vert"],["12 cL","ginger beer"]],h:"Remplis la tasse de glace, verse la vodka et le citron, complète de ginger beer et remue.",x:"Un quartier de citron vert."},
+{n:"Cosmo Berry Rouge",cat:"vodka",l:3,g:"coupe",liq:"#d9566f",uses:["ggberry","cointreau"],softs:["cranb"],d:"Le Cosmopolitan, version fruits rouges.",i:[["4 cL","Grey Goose Berry Rouge"],["1,5 cL","Cointreau"],["1,5 cL","jus de citron vert"],["3 cL","jus de cranberry"]],h:"Secoue le tout au shaker avec de la glace et filtre dans une coupe froide.",x:"Un zeste d'orange."},
+{n:"Espresso Martini",cat:"vodka",l:3,g:"coupe",liq:"#3a2418",uses:["gg","xocafe","canadou"],softs:[],d:"Vodka, liqueur de café et espresso, avec sa mousse.",i:[["4 cL","Grey Goose"],["2 cL","Patrón XO Café"],["3 cL","espresso frais"],["1 cL","Canadou (facultatif)"]],h:"Prépare l'espresso et laisse-le tiédir. Shaker plein de glace, secoue très fort 15 secondes pour faire la mousse, puis filtre dans la coupe.",x:"Trois grains de café sur la mousse. Version express : Tails Espresso Martini."},
+{n:"Passion Martini",cat:"vodka",l:3,g:"coupe",liq:"#f4b84a",uses:["gg","passoa"],softs:["ananas"],d:"Vodka, fruit de la passion et ananas. Fruité et doux.",i:[["4 cL","Grey Goose"],["2 cL","Passoã"],["4 cL","jus d'ananas"],["1 cL","jus de citron vert"]],h:"Secoue le tout au shaker avec de la glace et filtre dans une coupe froide.",x:"Un morceau d'ananas ou une rondelle de citron vert."},
+{n:"Gin tonic, 4 gins",cat:"gin",l:1,g:"ballon",liq:"#e9b6c8",uses:["bramble","sunset","citron","mahon"],softs:["tonic"],d:"Au choix : Bramble (mûre et framboise), Sunset (épices et mandarine), Citron Pressé ou Gin de Mahón.",i:[["5 cL","gin au choix"],["12 cL","tonic bien froid"]],h:"Remplis le verre ballon de glaçons. Verse le gin, puis le tonic le long d'une cuillère pour garder les bulles. Remue une fois.",x:"Bramble : citron jaune et fruits rouges. Sunset : rondelle d'orange (et une badiane si tu en as). Citron Pressé : quartier de citron jaune. Mahón : zeste de citron jaune."},
+{n:"Poire & sureau",cat:"vodka",l:1,g:"highball",liq:"#eef0c8",uses:["ggpoire","stg"],softs:["soda"],d:"Vodka à la poire, liqueur de fleur de sureau, bulles. Léger et floral.",i:[["4 cL","Grey Goose La Poire"],["2 cL","St-Germain"],["1,5 cL","jus de citron jaune"],["8 cL","eau gazeuse"]],h:"Remplis le verre de glace, verse la vodka, le St-Germain et le citron, complète d'eau gazeuse et remue.",x:"Une fine tranche de poire ou un zeste de citron."},
+{n:"Sidecar",cat:"whisky",l:3,g:"coupe",liq:"#e0a95a",uses:["otvs","cointreau"],softs:[],d:"Cognac, Cointreau et citron. Le classique des années 1920.",i:[["5 cL","Baron Otard VS"],["2 cL","Cointreau"],["2 cL","jus de citron jaune"]],h:"Secoue au shaker avec de la glace et filtre dans une coupe froide (bord sucré si tu veux).",x:"Un zeste d'orange."},
+{n:"La Grande Terrasse",cat:"whisky",l:3,g:"coupe",liq:"#e2b467",uses:["otvsop"],softs:[],d:"Le cocktail signature du restaurant La Grande Terrasse : cognac, miel, citron vert et mousse au thym.",i:[["5 cL","Baron Otard VSOP"],["2,5 cL","jus de citron vert"],["2 cL","sirop de miel"],["2 cL","blanc d'œuf (pour la mousse)"],["1 cL","sirop de miel (pour la mousse)"],["2 brins","de thym frais"]],h:"Sirop de miel : 2 volumes de miel pour 1 volume d'eau chaude, mélanger. Cocktail : secoue le cognac, le citron et 2 cL de sirop de miel au shaker avec de la glace, filtre dans une coupe froide. Mousse : dans le shaker rincé, mets le blanc d'œuf, 1 cL de sirop de miel et les feuilles d'un brin de thym, secoue fort 20 secondes sans glace, puis filtre et dépose la mousse à la cuillère sur le cocktail.",x:"Le second brin de thym posé sur la mousse."},
+{n:"Bobby Burns",cat:"whisky",l:2,g:"coupe",liq:"#9c4f24",uses:["dewars","mrosso","bene"],softs:[],d:"Le Manhattan écossais : whisky, vermouth rouge et Bénédictine.",i:[["5 cL","Dewar's"],["2,5 cL","Martini Rosso"],["1 cL","Bénédictine"]],h:"Dans un verre à mélange rempli de glace, remue 20 secondes. Filtre dans une coupe froide.",x:"Un zeste de citron jaune."},
+{n:"Whisky sour",cat:"whisky",l:3,g:"tumbler",liq:"#e9c27a",uses:["angel","canadou"],softs:[],d:"Bourbon, citron et sucre, équilibré entre acide et doux.",i:[["5 cL","Angel's Envy"],["2,5 cL","jus de citron jaune"],["1,5 cL","Canadou (sirop de canne)"],["2 cL","blanc d'œuf (facultatif)"]],h:"Secoue au shaker avec de la glace et filtre sur des glaçons. Avec le blanc d'œuf : secoue d'abord sans glace, puis une seconde fois avec.",x:"Un zeste d'orange."},
+{n:"Vieux Carré",cat:"whisky",l:2,g:"tumbler",liq:"#a8532a",uses:["angel","otvs","mrosso","bene","angostura"],softs:[],d:"Le grand cocktail de La Nouvelle-Orléans : bourbon, cognac, vermouth rouge, Bénédictine.",i:[["2,5 cL","Angel's Envy"],["2,5 cL","Baron Otard VS"],["2,5 cL","Martini Rosso"],["0,5 cL","Bénédictine (1 cuillère de bar)"],["4 traits","Angostura"]],h:"Dans un verre à mélange rempli de glace, remue 20 secondes. Filtre dans un tumbler sur un gros glaçon.",x:"Un zeste de citron jaune."},
+{n:"St-Germain Spritz",cat:"bulles",l:1,g:"ballon",liq:"#f3eab4",uses:["stg","prosecco"],softs:["soda"],d:"Liqueur de fleur de sureau, prosecco et eau gazeuse. Léger et floral.",i:[["4 cL","St-Germain"],["6 cL","prosecco"],["6 cL","eau gazeuse"]],h:"Remplis le verre de glaçons, verse le St-Germain, puis le prosecco et l'eau gazeuse. Remue doucement.",x:"Un zeste de citron jaune."},
+{n:"Le Grand Fizz",cat:"vodka",l:1,g:"ballon",liq:"#e7f0cf",uses:["gg","stg"],softs:["soda"],d:"La signature Grey Goose : vodka, sureau, citron vert et bulles.",i:[["5 cL","Grey Goose"],["2,5 cL","St-Germain"],["1,5 cL","jus de citron vert"],["6 cL","eau gazeuse"]],h:"Remplis un grand verre ballon de glaçons. Verse la vodka, le citron et le St-Germain, complète d'eau gazeuse et remue doucement.",x:"Des quartiers de citron vert."},
+{n:"Martini Royale",cat:"bulles",l:1,g:"ballon",liq:"#f1eed2",uses:["mbianco","prosecco"],softs:[],d:"Martini Bianco et prosecco à parts égales, citron vert et menthe.",i:[["7,5 cL","Martini Bianco"],["7,5 cL","prosecco"],["1","quartier de citron vert"],["1 brin","de menthe"]],h:"Remplis le verre de glaçons, verse le Martini Bianco puis le prosecco. Remue très doucement, presse le quartier de citron et ajoute-le.",x:"Le brin de menthe, tapoté avant pour libérer l'odeur."},
+{n:"Limoncello Spritz",cat:"bulles",l:1,g:"ballon",liq:"#f6e27a",uses:["limoncello","prosecco"],softs:["soda"],d:"Limoncello, prosecco et bulles. Le spritz au citron.",i:[["5 cL","Limoncello"],["7,5 cL","prosecco"],["2,5 cL","eau gazeuse"]],h:"Remplis le verre de glaçons, verse le limoncello, puis le prosecco et l'eau gazeuse. Remue doucement.",x:"Une rondelle de citron jaune et une feuille de menthe."},
+{n:"Mimosa",cat:"bulles",l:1,g:"flute",liq:"#f7c35a",uses:["prosecco"],softs:["orange"],d:"Prosecco et jus d'orange. Parfait pour un brunch.",i:[["7,5 cL","prosecco bien frais"],["7,5 cL","jus d'orange"]],h:"Verse le jus d'orange dans la flûte, puis le prosecco doucement. Ne pas remuer.",x:"Rien, ou un petit zeste d'orange."},
+{n:"Cuba Libre Ocho",cat:"rhum",l:1,g:"highball",liq:"#4a2716",uses:["ocho"],softs:["cola"],d:"Rhum ambré, cola et citron vert. Le classique, en plus rond.",i:[["5 cL","Bacardi Ocho"],["1 cL","jus de citron vert"],["12 cL","cola"]],h:"Remplis le verre de glace, presse le citron, verse le rhum, complète de cola et remue.",x:"Un quartier de citron vert."},
+{n:"Mudslide",cat:"vodka",l:1,g:"tumbler",liq:"#a57c5c",uses:["gg","xocafe","baileys"],softs:[],d:"Vodka, liqueur de café et Baileys. Le cocktail dessert.",i:[["3 cL","Grey Goose"],["3 cL","Patrón XO Café"],["3 cL","Baileys"]],h:"Remplis le tumbler de glaçons, verse les trois et remue 10 secondes.",x:"Un peu de chocolat râpé si tu en as."},
+{n:"Pomada",cat:"gin",l:1,g:"tumbler",liq:"#f2f0d0",uses:["mahon"],softs:["limo"],d:"La boisson de Minorque : gin de Mahón et limonade, sur glace.",i:[["5 cL","Gin de Mahón"],["10 cL","limonade"]],h:"Remplis le verre de glaçons, verse le gin et la limonade, remue.",x:"Une rondelle de citron jaune et une feuille de menthe."},
+{n:"Tails Espresso Martini",cat:"vodka",l:3,g:"coupe",liq:"#3a2418",uses:["tailsem"],softs:[],d:"L'Espresso Martini prêt à servir, avec sa mousse.",i:[["1 dose","Tails Espresso Martini (voir l'étiquette)"]],h:"Secoue la dose au shaker avec beaucoup de glace, puis filtre dans une coupe froide.",x:"Trois grains de café."},
+{n:"Tails Mojito",cat:"rhum",l:1,g:"highball",liq:"#cfe7a2",uses:["tailsmo"],softs:[],d:"Le Mojito prêt à servir.",i:[["1 dose","Tails Mojito (voir l'étiquette)"]],h:"Remplis le verre de glace pilée, verse la dose et remue.",x:"Un brin de menthe et un quartier de citron vert."},
+{n:"Essences Soda",cat:"vodka",l:1,g:"highball",liq:"#f6d2bf",uses:["ggess"],softs:["soda"],d:"Vodka légère à la pêche et au romarin, allongée de bulles. Peu alcoolisé.",i:[["5 cL","Grey Goose Essences Pêche & Romarin"],["15 cL","eau gazeuse"]],h:"Remplis le verre de glace, verse la vodka, complète d'eau gazeuse et remue une fois.",x:"Une tranche de pêche ou un brin de romarin si tu en as."},
+{n:"Dewar's Highball",cat:"whisky",l:1,g:"highball",liq:"#e6c88a",uses:["dewars"],softs:["gale"],d:"Whisky écossais et ginger ale. Simple et rafraîchissant.",i:[["5 cL","Dewar's"],["12 cL","ginger ale"]],h:"Remplis le verre de glace, verse le whisky, complète de ginger ale et remue une fois.",x:"Un zeste de citron jaune."}
+];
+
+const CATS=[["all","Tous"],["rhum","Rhum & cachaça"],["agave","Tequila & mezcal"],["vodka","Vodka"],["gin","Gin"],["whisky","Cognac & whisky"],["bulles","Spritz & bulles"]];
+const LV=[[0,"Tous niveaux"],[1,"Niveau 1"],[2,"Niveau 2"],[3,"Niveau 3"]];
+const LVN=["","Dans le verre","Verre à mélange","Shaker"];
+const GN={tulipe:"Verre tulipe",tumbler:"Tumbler",highball:"Highball",shot:"Petit verre",coupe:"Coupe",ballon:"Verre ballon"};
+const FRESH=[["Citrons verts","Mojito, Daiquiri, Caïpirinha, Ti'Punch, Margarita, El Diablo, Paloma, Mule, Cosmo, Passion, Grand Fizz, Martini Royale, Cuba Libre, La Grande Terrasse"],["Citrons jaunes","Poire & sureau, Sidecar, Whisky sour, garnitures"],["Une orange","Zestes et rondelles (Sunset, Cosmo, Sidecar, Whisky sour, Mimosa)"],["Menthe fraîche","Mojito, Martini Royale, Limoncello Spritz, Pomada"],["Prosecco","À acheter : St-Germain Spritz, Martini Royale, Limoncello Spritz, Mimosa (une bouteille fait environ 8 cocktails)"],["Angostura bitters","À acheter, une petite bouteille dure des années : Vieux Carré"],["Canadou","Ton sirop de canne remplace le sirop de sucre partout"],["Sucre en poudre","Caïpirinha"],["Café pour espresso","Espresso Martini"],["Sel fin","Margarita, Paloma"],["Glaçons et glace pilée","Prévoir large : environ 1 kg pour 4 à 5 cocktails"],["Œufs","La Grande Terrasse, et le Whisky sour (facultatif)"],["Miel et thym frais","La Grande Terrasse"]];
+const PC=[["cognac","Cognac","#d18a3c"],["whisky","Whiskies","#d9a24e"],["rhum","Rhums","#a8582a"],["liqueur","Liqueurs et digestifs","#b8743e"],["aperitif","Apéritifs","#e9d9a6"]];
+const P=[
+["otvsop","cognac","Cognac de Cognac, plus rond que le VS.","Pur, à température ambiante","tulipe"],
+["otxo","cognac","Le plus vieux des trois : fruits secs, épices, longue finale.","Pur, à température ambiante, en digestif","tulipe"],
+["otvs","cognac","Le plus jeune et le plus vif des cognacs Otard.","Pur, ou avec un glaçon","tulipe"],
+["dev10","whisky","Single malt écossais des Highlands, fruité et doux.","Pur, quelques gouttes d'eau pour l'ouvrir","tulipe"],
+["dev18","whisky","Le même single malt, vieilli 18 ans. À déguster lentement.","Pur","tulipe"],
+["brackla","whisky","Single malt des Highlands, riche et fruité.","Pur, quelques gouttes d'eau si besoin","tulipe"],
+["craig","whisky","Single malt du Speyside, puissant et charnu.","Pur, quelques gouttes d'eau si besoin","tulipe"],
+["eddu","whisky","Whisky breton distillé à partir de blé noir.","Pur","tulipe",],
+["angel","whisky","Bourbon du Kentucky affiné en fûts de porto.","Pur ou sur un gros glaçon","tumbler"],
+["dewars","whisky","Blended scotch, doux et facile.","Sur glace, ou allongé d'eau gazeuse","tumbler"],
+["ocho","rhum","Rhum vieilli 8 ans, notes de vanille et de fruits secs.","Pur ou sur un gros glaçon","tumbler"],
+["clement","rhum","Rhum agricole vieux de Martinique.","Pur, à température ambiante","tulipe"],
+["mbianco","aperitif","Vermouth blanc, doux et vanillé.","Sur glace avec un zeste de citron","tumbler"],
+["mrosso","aperitif","Vermouth rouge, herbes et notes amères.","Sur glace avec un zeste d'orange","tumbler"],
+["npamb","aperitif","Vermouth ambré, épicé et doux.","Sur glace avec un zeste d'orange","tumbler"],
+["npdry","aperitif","Vermouth sec, vif et léger.","Bien frais sur glace, zeste de citron","tumbler"],
+["ricard","aperitif","Le pastis, pour l'apéritif à la française.","1 volume pour 5 volumes d'eau fraîche, glaçons","highball"],
+["anisette","aperitif","Anisette, plus douce que le pastis.","1 volume pour 5 volumes d'eau fraîche, glaçons","highball"],
+["bene","liqueur","Liqueur de plantes normande, ronde et miellée.","Pur, ou moitié-moitié avec le Baron Otard VS (le « B&B »)","shot"],
+["lambig","liqueur","Eau-de-vie de cidre bretonne.","Pur, en digestif","tulipe"],
+["xocafe","liqueur","Liqueur de café à base de tequila.","Sur glace","tumbler"],
+["baileys","liqueur","Crème irlandaise au whiskey.","Sur glace","tumbler"],
+["limoncello","liqueur","Liqueur de citron italienne.","Très frais, sorti du congélateur","shot"],
+["jager","liqueur","Liqueur de plantes allemande.","Glacé, sorti du congélateur","shot"],
+["punch","liqueur","Punch au rhum et fruit de la passion.","Sur glace","tumbler"],
+["floreale","aperitif","Apéritif sans alcool.","Moitié tonic, sur glace","ballon"]
+];
+const used=new Set(C.flatMap(c=>c.uses));
+const $=id=>document.getElementById(id);
+const dots=l=>'<span class="dots">'+[1,2,3].map(k=>'<i class="'+(k<=l?'on':'')+'"></i>').join('')+'</span>';
+const glass=(g,liq,cls)=>'<svg class="'+cls+'" viewBox="0 0 40 56" style="--liq:'+liq+'" aria-hidden="true"><use href="#g-'+g+'"/></svg>';
+const card=(c,rec)=>'<article class="ck">'+glass(c.g,c.liq,'gl')+'<div><h3>'+c.n+'</h3><p class="base">'+c.uses.map(nm).join(' · ')+'</p><p class="desc">'+c.d+'</p><div class="lvl">'+dots(c.l)+'<span>'+'Niveau '+c.l+' · '+G[c.g][0]+'</span></div></div>'+(rec?'<details class="rec"><summary>Voir la recette</summary><p class="vr"><b>Verre :</b> '+G[c.g][0]+' ('+G[c.g][1]+')</p><table class="ing"><tbody>'+c.i.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table><p class="how">'+c.h+'</p><p class="deco">Décor : '+c.x+'</p></details>':'')+'</article>';
+const pcol=k=>PC.find(p=>p[0]===k)[2];
+const pcard=p=>'<article class="ck">'+glass(p[4],pcol(p[1]),'gl')+'<div><h3>'+B[p[0]]+'</h3><p class="desc">'+p[2]+'</p><p class="serve"><b>Servi :</b> '+p[3].charAt(0).toLowerCase()+p[3].slice(1)+'</p><p class="serve" style="color:var(--mute)">'+GN[p[4]]+'</p></div></article>';
+const chips=(el,arr,state,key,cb)=>{el.innerHTML=arr.map(a=>'<button data-v="'+a[0]+'" aria-pressed="'+(String(a[0])===String(state[key]))+'">'+a[1]+'</button>').join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;state[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb()}};
+const cs={cat:"all",lv:0},ps={cat:"all"};
+const rC=()=>{const l=C.filter(c=>(cs.cat==="all"||c.cat===cs.cat)&&(!cs.lv||c.l===cs.lv));$('c-grid').innerHTML=l.map(c=>card(c,true)).join('');$('c-none').hidden=l.length>0};
+const rP=()=>{$('p-grid').innerHTML=PC.filter(g=>g[0]!=="aperitif"&&(ps.cat==="all"||g[0]===ps.cat)).map(g=>'<h3 class="grp">'+g[1]+'</h3><div class="grid">'+P.filter(p=>p[1]===g[0]).map(pcard).join('')+'</div>').join('');$('a-grid').innerHTML=P.filter(p=>p[1]==="aperitif").map(pcard).join('')};
+chips($('c-cats'),CATS,cs,'cat',rC);chips($('c-lvls'),LV,cs,'lv',rC);chips($('p-cats'),[["all","Toutes"]].concat(PC.filter(p=>p[0]!=="aperitif").map(p=>[p[0],p[1]])),ps,'cat',rP);
+rC();rP();
+
+$('softlist').innerHTML=Object.keys(S).map(k=>{const l=C.filter(c=>c.softs.includes(k));return '<div class="soft"><div class="n">'+l.length+'</div><div><h3>'+S[k]+'</h3><p>'+l.map(c=>c.n).join(', ')+'</p><p>'+SX[k]+'</p></div></div>'}).join('');
+$('fresh').innerHTML=FRESH.map(f=>'<li><b>'+f[0]+'</b><span>'+f[1]+'</span></li>').join('');
+const GL=Object.keys(G).map(k=>[k,G[k][0],C.filter(c=>c.g===k).length,P.filter(p=>p[4]===k).length]).concat([["tulipe","Verre tulipe",0,P.filter(p=>p[4]==="tulipe").length],["shot","Petit verre",0,P.filter(p=>p[4]==="shot").length]]);
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+$('glasslist').innerHTML=GL.map(g=>'<div class="gcard">'+glass(g[0],'#e3cf96','')+'<div><b>'+g[1]+'</b><span>'+[g[2]?pl(g[2],'cocktail'):'',g[3]?pl(g[3],'bouteille'):''].filter(Boolean).join(' · ')+'</span></div></div>').join('');
+const hors=Object.keys(B).filter(k=>!used.has(k));
+$('horslead').textContent=hors.length+' de tes '+Object.keys(B).length+' bouteilles ne servent dans aucun cocktail. Elles sont toutes dans « Spiritueux » ou « Apéritif » sur la carte.';
+$('horslist').innerHTML=hors.map(k=>'<span>'+B[k]+'</span>').join('');
+const MOI=["moi","softs","frais","verres","hors"];
+const route=()=>{const h=location.hash.slice(1);const moi=MOI.includes(h);const v=["spiritueux","aperitif"].includes(h)?h:"cocktails";
+$('t-carte').hidden=moi;$('t-moi').hidden=!moi;$('sub-carte').hidden=moi;$('sub-moi').hidden=!moi;
+$('cocktails').hidden=v!=="cocktails";$('spiritueux').hidden=v!=="spiritueux";$('aperitif').hidden=v!=="aperitif";
+[['b-ck','cocktails'],['b-sp','spiritueux'],['b-ap','aperitif']].forEach(x=>{if(x[1]===v)$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
+if(moi&&h!=="moi"){const t=$(h);if(t)t.scrollIntoView()}else window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
